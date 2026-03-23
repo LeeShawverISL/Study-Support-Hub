@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Support Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">💡</div>
+      <div>
+        <p class="eyebrow">Student support website</p>
+        <h1>Study Support Hub</h1>
+      </div>
+    </div>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#tips" class="nav-link">Study Tips</a>
+      <a href="#timer" class="nav-link">Revision Timer</a>
+      <a href="#help" class="nav-link">Get Help</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="home" class="page active" aria-labelledby="home-title">
+      <div class="hero card">
+        <div class="hero-text">
+          <p class="eyebrow">For students in Grades 6 to 8</p>
+          <h2 id="home-title">Build calm, confident study habits.</h2>
+          <p>
+            Study Support Hub is a simple website that helps younger students plan revision,
+            try useful strategies, and find support when school feels busy.
+          </p>
+          <div class="hero-actions">
+            <a href="#tips" class="button primary">Explore Study Tips</a>
+            <a href="#timer" class="button secondary">Open Timer Tool</a>
+          </div>
+        </div>
+        <div class="hero-badge" aria-hidden="true">
+          <div class="badge-circle">✓</div>
+          <p>Clear tools<br>for school success</p>
+        </div>
+      </div>
+
+      <div class="grid two-up">
+        <article class="card feature-card">
+          <h3>Quick start</h3>
+          <p>Choose one small strategy and try it today.</p>
+          <ul>
+            <li>Break big tasks into 10 to 15 minute chunks</li>
+            <li>Revise in a quiet place if possible</li>
+            <li>Check what you already know before starting</li>
+          </ul>
+        </article>
+
+        <article class="card feature-card">
+          <h3>What this site can help with</h3>
+          <div class="pill-row">
+            <span class="pill">Revision</span>
+            <span class="pill">Focus</span>
+            <span class="pill">Confidence</span>
+            <span class="pill">Asking for help</span>
+          </div>
+          <p>
+            Use the pages above to read advice, test a timer, and find out where to go if you need more support.
+          </p>
+        </article>
+      </div>
+
+      <section class="card checklist-panel" aria-labelledby="checklist-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Interactive check-in</p>
+            <h3 id="checklist-title">Before you start revising</h3>
+          </div>
+          <button id="reset-checklist" class="button tertiary" type="button">Reset list</button>
+        </div>
+        <div class="checklist">
+          <label><input type="checkbox" class="study-check"> I know what subject I am working on</label>
+          <label><input type="checkbox" class="study-check"> I have the books or files I need</label>
+          <label><input type="checkbox" class="study-check"> I know what I want to finish</label>
+        </div>
+        <p id="checklist-message" class="status-message">0 of 3 steps complete</p>
+      </section>
+    </section>
+
+    <section id="tips" class="page" aria-labelledby="tips-title">
+      <div class="section-heading">
+        <p class="eyebrow">Advice and guidance</p>
+        <h2 id="tips-title">Study Tips</h2>
+        <p>Try a few different strategies and notice which ones help you the most.</p>
+      </div>
+
+      <div class="grid tips-grid">
+        <article class="card tip-card">
+          <h3>Use short sessions</h3>
+          <p>
+            Many students stay focused better when they work in short bursts with quick breaks in between.
+            It is often more effective than trying to study for a long time without stopping, especially when
+            attention starts dropping and the task begins to feel repetitive and mentally tiring.
+          </p>
+        </article>
+
+        <article class="card tip-card">
+          <h3>Quiz yourself</h3>
+          <p>Cover your notes, answer from memory, then check what you missed.</p>
+        </article>
+
+        <article class="card tip-card">
+          <h3>Switch subjects</h3>
+          <p>Move between two subjects so your brain stays active and interested.</p>
+        </article>
+
+        <article class="card tip-card">
+          <h3>Explain it out loud</h3>
+          <p>Teach the idea to someone else or even to yourself.</p>
+        </article>
+      </div>
+
+      <section class="card mini-tool" aria-labelledby="strategy-title">
+        <h3 id="strategy-title">Pick a strategy for today</h3>
+        <label for="study-goal">What are you working on?</label>
+        <input id="study-goal" type="text" placeholder="For example: science vocabulary" />
+
+        <label for="strategy-select">Choose a strategy</label>
+        <select id="strategy-select">
+          <option value="">Select one</option>
+          <option value="Use flashcards for 10 minutes.">Flashcards</option>
+          <option value="Write 3 questions and answer them from memory.">Self-quizzing</option>
+          <option value="Explain the topic out loud in your own words.">Explain it</option>
+          <option value="Revise for 15 minutes, then take a short break.">Timed revision</option>
+        </select>
+
+        <button id="strategy-button" class="button primary" type="button">Show my plan</button>
+        <p id="strategy-output" class="status-message">Your study plan will appear here.</p>
+      </section>
+    </section>
+
+    <section id="timer" class="page" aria-labelledby="timer-title">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive tool</p>
+        <h2 id="timer-title">Revision Timer</h2>
+        <p>Use the timer to stay focused during a short revision session.</p>
+      </div>
+
+      <section class="card timer-card">
+        <div class="timer-display" aria-live="polite">
+          <span id="minutes">15</span>
+          <span class="colon">:</span>
+          <span id="seconds">00</span>
+        </div>
+
+        <div class="timer-controls">
+          <button id="start-timer" class="button primary" type="button">Start</button>
+          <button id="pause-timer" class="button secondary" type="button">Pause</button>
+          <button id="reset-timer" class="button tertiary" type="button">Reset</button>
+        </div>
+
+        <label for="timer-length">Choose minutes</label>
+        <input id="timer-length" type="range" min="5" max="25" value="15" />
+        <p class="small-note">Selected time: <span id="length-output">15</span> minutes</p>
+
+        <p id="timer-message" class="status-message">Ready to begin.</p>
+      </section>
+
+      <div class="grid two-up">
+        <article class="card">
+          <h3>Using the timer</h3>
+          <ol>
+            <li>Pick a subject and one goal.</li>
+            <li>Set the number of minutes you want to work.</li>
+            <li>Start the timer and stay with one task until it ends.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>Focus reminder</h3>
+          <p>
+            When the timer finishes, check whether you met your goal. If not, choose one more short session
+            instead of giving up.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="help" class="page" aria-labelledby="help-title">
+      <div class="section-heading">
+        <p class="eyebrow">Support options</p>
+        <h2 id="help-title">Get Help</h2>
+        <p>If study feels difficult, asking for help is a strong next step.</p>
+      </div>
+
+      <div class="grid two-up">
+        <article class="card">
+          <h3>Who could help?</h3>
+          <ul>
+            <li>Your teacher</li>
+            <li>Your tutor or advisor</li>
+            <li>A parent or caregiver</li>
+            <li>A trusted friend</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>What could you say?</h3>
+          <p>
+            “I am finding this topic hard to revise. Could you help me understand what I should practise first?”
+          </p>
+        </article>
+      </div>
+
+      <section class="card contact-card">
+        <h3>Request support</h3>
+        <form id="help-form">
+          <label for="student-name">Name</label>
+          <input id="student-name" type="text" placeholder="Your name" />
+
+          <label for="support-type">What do you need help with?</label>
+          <select id="support-type">
+            <option value="">Choose one</option>
+            <option>Understanding a topic</option>
+            <option>Planning revision</option>
+            <option>Staying focused</option>
+            <option>Feeling stressed</option>
+          </select>
+
+          <label for="support-message">Message</label>
+          <textarea id="support-message" rows="4" placeholder="Write a short message"></textarea>
+
+          <button class="button primary" type="submit">Send request</button>
+        </form>
+        <p id="form-response" class="status-message">Complete the form to ask for support.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Study Support Hub • Greenfield Middle School</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
